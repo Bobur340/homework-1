@@ -25,7 +25,7 @@ app.get("/", (req, res) => {
 app.post("/", (req, res) => {
     res.json({ message: "salom" });
 
-    
+
     const newTodo = {
         id: Date.now(),
         text: req.body.task,
@@ -66,6 +66,10 @@ app.post("/removeChecked", (req, res) => {
     res.redirect("/");
 });
 
-app.listen(port, () => {
-    console.log(`✅ Server running on http://localhost:${port}`);
+const PORT = process.env.PORT || 3000;
+
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`✅ Server running on port ${PORT}`);
 });
+
+
